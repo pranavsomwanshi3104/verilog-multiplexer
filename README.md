@@ -1,10 +1,8 @@
-# verilog-multiplexer
-RTL design and verification of 2:1, 4:1 and parameterized multiplexers using Verilog HDL.
 # Verilog Multiplexer
 
 ## Overview
 
-This repository focuses on the RTL design and verification of digital multiplexers using Verilog HDL. It is part of a structured learning journey in digital design, RTL development and functional verification.
+RTL design and verification of digital multiplexers using Verilog HDL. This repository is part of a structured learning journey in digital design, RTL development and functional verification.
 
 ## Project Objectives
 
@@ -15,12 +13,56 @@ This repository focuses on the RTL design and verification of digital multiplexe
 
 ## Implementation Roadmap
 
-- [ ] 2:1 Multiplexer
+- [x] 2:1 Multiplexer
 - [ ] 4:1 Multiplexer
 - [ ] 8:1 Multiplexer
 - [ ] Parameterized Multiplexer
 - [ ] Self-checking testbenches
-- [ ] Simulation waveform documentation
+- [ ] Complete simulation waveform documentation
+
+## 1. 2:1 Multiplexer
+
+### Design Description
+
+A 2:1 multiplexer is a combinational logic circuit that selects one of two input signals based on a single select line.
+
+### Input and Output Signals
+
+| Signal | Direction | Description |
+|--------|-----------|-------------|
+| d0 | Input | First data input |
+| d1 | Input | Second data input |
+| sel | Input | Selection signal |
+| y | Output | Selected data output |
+
+### Truth Table
+
+| d0 | d1 | sel | y |
+|----|----|-----|---|
+| 0  | 0  | 0   | 0 |
+| 0  | 1  | 0   | 0 |
+| 1  | 0  | 0   | 1 |
+| 1  | 1  | 0   | 1 |
+| 0  | 0  | 1   | 0 |
+| 0  | 1  | 1   | 1 |
+| 1  | 0  | 1   | 0 |
+| 1  | 1  | 1   | 1 |
+
+### Boolean Expression
+
+$$Y = \overline{SEL}D_0 + SEL D_1$$
+
+### Functional Verification
+
+- All eight possible input combinations applied.
+- Input stimulus repeated three times.
+- Total of 24 test stimuli.
+- Functional waveform analysis using GTKWave.
+- Automatic output checking planned.
+
+### Simulation Waveform
+
+![2:1 Multiplexer Waveform](docs/mux2to1_waveform.png)
 
 ## Tools and Technologies
 
@@ -28,24 +70,31 @@ This repository focuses on the RTL design and verification of digital multiplexe
 - Icarus Verilog
 - GTKWave
 - Visual Studio Code
+- GitHub Desktop
 - Git and GitHub
 
 ## Repository Structure
 
 - `rtl/` — RTL source files
 - `tb/` — Testbench files
-- `scripts/` — Simulation scripts
+- `scripts/` — Simulation scripts (planned)
 - `docs/` — Block diagrams and simulation waveforms
 
 ## Application
 
-Multiplexers are fundamental building blocks in digital systems, including processor datapaths, register banks, memory-mapped peripherals and SoC architectures.
+Multiplexers are fundamental building blocks in digital systems, including:
+
+- Processor datapaths
+- Register banks
+- Memory-mapped peripherals
+- Communication interfaces
+- SoC architectures
 
 This project supports the development of an APB-controlled UART peripheral, particularly its register read-data selection logic.
 
 ## Project Status
 
-Under development.
+Under active development.
 
 ## Author
 
@@ -53,4 +102,4 @@ Pranav Somwanshi
 
 ## License
 
-MIT License.
+This project is licensed under the MIT License.
