@@ -60,6 +60,26 @@ $$Y = \overline{SEL}D_0 + SEL D_1$$
 - Functional waveform analysis using GTKWave.
 - Automatic output checking planned.
 
+### How to Run the Simulation
+
+Compile the RTL and testbench:
+
+```bash
+iverilog -o mux_sim.vvp rtl/mux2to1.v tb/tb_mux2to1.v
+```
+
+Run the simulation:
+
+```bash
+vvp mux_sim.vvp
+```
+
+View the waveform:
+
+```bash
+gtkwave mux.vcd
+```
+
 ### Simulation Waveform
 
 ![2:1 Multiplexer Waveform](docs/mux2to1_waveform.png)
@@ -103,3 +123,4 @@ Pranav Somwanshi
 ## License
 
 This project is licensed under the MIT License.
+
