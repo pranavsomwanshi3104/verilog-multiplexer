@@ -1,0 +1,29 @@
+# Icarus Verilog
+*.vvp
+*.vcd
+*.fst
+*.lxt
+
+# ModelSim / QuestaSim
+work/
+*.wlf
+transcript
+modelsim.ini
+
+# VCS
+simv
+simv.daidir/
+csrc/
+
+# Python
+__pycache__/
+*.pyc
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+
+# Operating system
+.DS_Store
+Thumbs.db
